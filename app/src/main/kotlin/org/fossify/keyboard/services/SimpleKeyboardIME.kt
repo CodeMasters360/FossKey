@@ -106,6 +106,7 @@ import org.fossify.keyboard.helpers.LANGUAGE_KABYLE_AZERTY
 import org.fossify.keyboard.helpers.LANGUAGE_LATVIAN
 import org.fossify.keyboard.helpers.LANGUAGE_LITHUANIAN
 import org.fossify.keyboard.helpers.LANGUAGE_NORWEGIAN
+import org.fossify.keyboard.helpers.LANGUAGE_PERSIAN
 import org.fossify.keyboard.helpers.LANGUAGE_POLISH
 import org.fossify.keyboard.helpers.LANGUAGE_PORTUGUESE
 import org.fossify.keyboard.helpers.LANGUAGE_PORTUGUESE_HCESAR
@@ -571,6 +572,7 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
             LANGUAGE_LATVIAN -> R.xml.keys_letters_latvian
             LANGUAGE_LITHUANIAN -> R.xml.keys_letters_lithuanian
             LANGUAGE_NORWEGIAN -> R.xml.keys_letters_norwegian
+            LANGUAGE_PERSIAN -> R.xml.keys_letters_farsi
             LANGUAGE_POLISH -> R.xml.keys_letters_polish
             LANGUAGE_PORTUGUESE -> R.xml.keys_letters_portuguese
             LANGUAGE_PORTUGUESE_HCESAR -> R.xml.keys_letters_portuguese_hcesar

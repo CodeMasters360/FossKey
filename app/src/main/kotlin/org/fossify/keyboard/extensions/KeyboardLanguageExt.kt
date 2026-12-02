@@ -35,6 +35,7 @@ import org.fossify.keyboard.helpers.LANGUAGE_KABYLE_AZERTY
 import org.fossify.keyboard.helpers.LANGUAGE_LATVIAN
 import org.fossify.keyboard.helpers.LANGUAGE_LITHUANIAN
 import org.fossify.keyboard.helpers.LANGUAGE_NORWEGIAN
+import org.fossify.keyboard.helpers.LANGUAGE_PERSIAN
 import org.fossify.keyboard.helpers.LANGUAGE_POLISH
 import org.fossify.keyboard.helpers.LANGUAGE_PORTUGUESE
 import org.fossify.keyboard.helpers.LANGUAGE_PORTUGUESE_HCESAR
@@ -95,6 +96,7 @@ fun Context.getKeyboardLanguageText(language: Int): String {
         LANGUAGE_LATVIAN -> getString(R.string.translation_latvian)
         LANGUAGE_LITHUANIAN -> getString(R.string.translation_lithuanian)
         LANGUAGE_NORWEGIAN -> getString(R.string.translation_norwegian)
+        LANGUAGE_PERSIAN -> getString(R.string.translation_persian)
         LANGUAGE_POLISH -> getString(R.string.translation_polish)
         LANGUAGE_PORTUGUESE -> getString(R.string.translation_portuguese)
         LANGUAGE_PORTUGUESE_HCESAR -> "${getString(R.string.translation_portuguese)} (HCESAR)"

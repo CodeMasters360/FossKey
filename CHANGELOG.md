@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Added a Persian (Farsi) keyboard layout with a half-space (ZWNJ) key ([#474])
+
 ### Fixed
 - Fixed the letter ё being untypeable on the Russian keyboard; long-press the е key to type it ([#405])
 
@@ -173,6 +176,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#356]: https://github.com/FossifyOrg/Keyboard/issues/356
 [#372]: https://github.com/FossifyOrg/Keyboard/issues/372
 [#405]: https://github.com/FossifyOrg/Keyboard/issues/405
+[#474]: https://github.com/FossifyOrg/Keyboard/issues/474
 
 [Unreleased]: https://github.com/FossifyOrg/Keyboard/compare/1.9.1...HEAD
 [1.9.1]: https://github.com/FossifyOrg/Keyboard/compare/1.9.0...1.9.1

@@ -1,0 +1,64 @@
+name: Build debug APK
+
+# Standalone build workflow that works on any fork (the other workflows in this
+# repository call reusable workflows from the FossifyOrg organization).
+#
+# Run it manually from the "Actions" tab ("Run workflow") or let it run on every push.
+# The APK is attached to the run as an artifact called "fossify-keyboard-debug-apk".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths-ignore:
+      - "**/*.md"
+      - "fastlane/**"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Assemble foss debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # "foss" flavor has no Google Play dependencies, so it builds anywhere.
+      # No signing config is needed for debug builds.
+      - name: Build foss debug APK
+        run: ./gradlew --no-daemon --stacktrace assembleFossDebug
+
+      - name: List built APKs
+        run: find app/build/outputs/apk -name "*.apk" -print -exec ls -lh {} \;
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fossify-keyboard-debug-apk
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
