@@ -144,6 +144,12 @@ class MyKeyboard {
         /** First row of letters can also be used for inserting numbers by long pressing them, show those numbers  */
         var topSmallNumber: String = ""
 
+        /** Label to display while shift is active, empty if shift only changes the case of the label  */
+        var shiftLabel: CharSequence = ""
+
+        /** Key code that this key generates while shift is active, 0 if shift only changes the case of the code  */
+        var shiftCode = 0
+
         /** Icon to display instead of a label. Icon takes precedence over a label  */
         var icon: Drawable? = null
 
@@ -230,6 +236,12 @@ class MyKeyboard {
 
             topSmallNumber = a.getString(R.styleable.MyKeyboard_Key_topSmallNumber) ?: ""
             role = a.getString(R.styleable.MyKeyboard_Key_keyRole)
+
+            shiftLabel = a.getText(R.styleable.MyKeyboard_Key_shiftLabel) ?: ""
+            shiftCode = a.getInt(R.styleable.MyKeyboard_Key_shiftCode, 0)
+            if (shiftLabel.isNotEmpty() && shiftCode == 0) {
+                shiftCode = shiftLabel[0].code
+            }
 
             a.recycle()
         }
@@ -334,6 +346,13 @@ class MyKeyboard {
         mHeight = y + mDefaultHeight
         mRows.add(row)
     }
+
+    /**
+     * True if shift selects hand-picked characters on some keys (see [Key.shiftCode]) instead of only changing the case of letters.
+     * Such layouts must not be shifted automatically, for example at the start of a sentence.
+     */
+    val hasShiftLayer: Boolean
+        get() = mKeys?.any { it.shiftCode != 0 } == true
 
     fun setShifted(shiftState: ShiftState): Boolean {
         if (this.mShiftState != shiftState) {

@@ -584,6 +584,17 @@ class MyKeyboardView @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Returns the label to draw for a key: the key's own shift label while shift is active, otherwise its label with the case adjusted.
+     */
+    private fun getKeyLabel(key: MyKeyboard.Key): CharSequence? {
+        return if (key.shiftLabel.isNotEmpty() && isShifted()) {
+            key.shiftLabel
+        } else {
+            adjustCase(key.label)
+        }
+    }
+
     private fun adjustCase(label: CharSequence): CharSequence? {
         var newLabel: CharSequence? = label
         if (
@@ -686,7 +697,7 @@ class MyKeyboardView @JvmOverloads constructor(
         for (i in 0 until keyCount) {
             val key = keys[i]
             val code = key.code
-            val label = adjustCase(key.label)?.toString()
+            val label = getKeyLabel(key)?.toString()
 
             setupKeyBackground(key, code, canvas)
             val textColor = when {
@@ -1002,7 +1013,8 @@ class MyKeyboardView @JvmOverloads constructor(
         if (index != NOT_A_KEY && index in mKeys.indices) {
             val key = mKeys[index]
             getPressedKeyIndex(x, y)
-            mOnKeyboardActionListener!!.onKey(key.code)
+            val code = if (key.shiftCode != 0 && isShifted()) key.shiftCode else key.code
+            mOnKeyboardActionListener!!.onKey(code)
             mLastTapTime = eventTime
         }
     }
@@ -1058,7 +1070,7 @@ class MyKeyboardView @JvmOverloads constructor(
 
             mPreviewText!!.setCompoundDrawables(null, null, null, null)
             try {
-                mPreviewText!!.text = adjustCase(key.label)
+                mPreviewText!!.text = getKeyLabel(key)
             } catch (ignored: Exception) {
             }
         }

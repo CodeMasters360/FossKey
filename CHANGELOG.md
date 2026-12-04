@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
-- Added a Persian (Farsi) keyboard layout with a half-space (ZWNJ) key ([#474])
+- Added a Persian (Farsi) keyboard layout with a shift layer for diacritics and a half-space (ZWNJ) key ([#474])
 
 ### Fixed
 - Fixed the letter ё being untypeable on the Russian keyboard; long-press the е key to type it ([#405])

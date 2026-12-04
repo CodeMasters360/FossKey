@@ -40,5 +40,9 @@
         <attr name="topSmallNumber" format="string" />
         <!-- Role identifier for special keys (e.g., "tools" for the tools popup host key). -->
         <attr name="keyRole" format="string" />
+        <!-- Label to display on the key while shift is active, for layouts where shift selects different characters than the uppercase variant. -->
+        <attr name="shiftLabel" format="string" />
+        <!-- The unicode value that this key outputs while shift is active. Defaults to the first character of shiftLabel. -->
+        <attr name="shiftCode" format="integer" />
     </declare-styleable>
 </resources>

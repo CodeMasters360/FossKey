@@ -209,7 +209,12 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
         }
 
         val editorInfo = currentInputEditorInfo
-        if (config.enableSentencesCapitalization && editorInfo != null && editorInfo.inputType != TYPE_NULL) {
+        if (
+            config.enableSentencesCapitalization
+            && keyboard?.hasShiftLayer != true
+            && editorInfo != null
+            && editorInfo.inputType != TYPE_NULL
+        ) {
             if (currentInputConnection.getCursorCapsMode(editorInfo.inputType) != 0) {
                 keyboard?.setShifted(ShiftState.ON_ONE_CHAR)
                 keyboardView?.invalidateAllKeys()
@@ -439,7 +444,12 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
             keyboard = constructKeyboard(getKeyboardLayoutXML(), enterKeyType)
 
             val editorInfo = currentInputEditorInfo
-            if (editorInfo != null && editorInfo.inputType != TYPE_NULL && keyboard?.mShiftState != ShiftState.ON_PERMANENT) {
+            if (
+                editorInfo != null
+                && editorInfo.inputType != TYPE_NULL
+                && keyboard?.mShiftState != ShiftState.ON_PERMANENT
+                && keyboard?.hasShiftLayer != true
+            ) {
                 if (currentInputConnection.getCursorCapsMode(editorInfo.inputType) != 0) {
                     keyboard?.setShifted(ShiftState.ON_ONE_CHAR)
                 }
