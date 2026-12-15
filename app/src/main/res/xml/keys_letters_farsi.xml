@@ -145,16 +145,7 @@
         <Key
             app:keyLabel="م"
             app:shiftLabel="«" />
-        <Key
-            app:keyLabel="ک"
-            app:popupCharacters="؛ك"
-            app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="؛" />
-        <Key
-            app:keyEdgeFlags="right"
-            app:keyLabel="گ"
-            app:popupCharacters="&quot;"
-            app:popupKeyboard="@xml/keyboard_popup_template" />
+        <Key app:keyLabel="پ" />
     </Row>
     <Row app:keyWidth="8.5%p">
         <Key
@@ -179,12 +170,22 @@
         <Key
             app:keyLabel="د"
             app:shiftLabel="أ" />
-        <Key app:keyLabel="پ" />
+      
         <Key
             app:keyLabel="و"
             app:popupCharacters="،ؤ"
             app:popupKeyboard="@xml/keyboard_popup_template"
             app:shiftLabel="ؤ" />
+              <Key
+            app:keyLabel="ک"
+            app:popupCharacters="؛ك"
+            app:popupKeyboard="@xml/keyboard_popup_template"
+            app:shiftLabel="؛" />
+        <Key
+            app:keyEdgeFlags="right"
+            app:keyLabel="گ"
+            app:popupCharacters="&quot;"
+            app:popupKeyboard="@xml/keyboard_popup_template" />
         <Key
             app:code="-5"
             app:isRepeatable="true"
