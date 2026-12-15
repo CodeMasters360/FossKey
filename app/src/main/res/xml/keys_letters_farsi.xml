@@ -159,8 +159,7 @@
         <Key
             app:keyLabel="ز"
             app:popupCharacters="ژ"
-            app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ژ" />
+            app:popupKeyboard="@xml/keyboard_popup_template"/>
         <Key
             app:keyLabel="ر"
             app:shiftLabel="إ" />
@@ -209,7 +208,7 @@
         <!-- Zero-width non-joiner (half-space). Long-press for the diacritics (harakat) menu. -->
         <Key
             app:code="8204"
-            app:keyLabel="<|>"
+            app:keyLabel="&lt;|>"
             app:keyWidth="11%p"
             app:popupCharacters="ًٌٍَُِّْةـ"
             app:popupKeyboard="@xml/keyboard_popup_template" />
