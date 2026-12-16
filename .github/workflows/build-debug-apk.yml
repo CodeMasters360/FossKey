@@ -1,10 +1,4 @@
-name: Build debug APK
-
-# Standalone build workflow that works on any fork (the other workflows in this
-# repository call reusable workflows from the FossifyOrg organization).
-#
-# Run it manually from the "Actions" tab ("Run workflow") or let it run on every push.
-# The APK is attached to the run as an artifact called "fossify-keyboard-debug-apk".
+name: Build release APK new
 
 on:
   workflow_dispatch:
@@ -16,15 +10,15 @@ on:
       - "docs/**"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: build-debug-apk-${{ github.ref }}
+  group: build-release-apk-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Assemble foss debug APK
+    name: Assemble foss release APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -47,18 +41,89 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      # "foss" flavor has no Google Play dependencies, so it builds anywhere.
-      # No signing config is needed for debug builds.
-      - name: Build foss debug APK
-        run: ./gradlew --no-daemon --stacktrace assembleFossDebug
+      - name: Build foss release APK
+        run: ./gradlew --no-daemon --stacktrace assembleFossRelease
 
-      - name: List built APKs
-        run: find app/build/outputs/apk -name "*.apk" -print -exec ls -lh {} \;
+      - name: Sign release APK (if unsigned)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p dist
+          APK_PATH=$(find app/build/outputs/apk/foss/release -maxdepth 1 -name "*.apk" ! -name "*-androidTest.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "No release APK found!"
+            exit 1
+          fi
 
-      - name: Upload APK
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign | sort -V | tail -n 1)
+          OUT_APK="dist/fossify-keyboard-foss-release.apk"
+
+          if "$APKSIGNER" verify "$APK_PATH" >/dev/null 2>&1; then
+            cp "$APK_PATH" "$OUT_APK"
+          else
+            ALIGNED_APK="dist/aligned.apk"
+            "$ZIPALIGN" -p -f 4 "$APK_PATH" "$ALIGNED_APK"
+
+            if [ -n "${KEYSTORE_BASE64:-}" ]; then
+              echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+              KS_FILE="release.keystore"
+              KS_PASS="$KEYSTORE_PASSWORD"
+              KS_ALIAS="$KEY_ALIAS"
+              KEY_PASS="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            else
+              KS_FILE="temp-release.keystore"
+              KS_PASS="android123"
+              KS_ALIAS="release"
+              KEY_PASS="android123"
+              keytool -genkeypair -v \
+                -keystore "$KS_FILE" \
+                -alias "$KS_ALIAS" \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -storepass "$KS_PASS" \
+                -keypass "$KEY_PASS" \
+                -dname "CN=Fossify Fork, OU=Mobile, O=Custom, L=Unknown, ST=Unknown, C=IR"
+            fi
+
+            "$APKSIGNER" sign \
+              --ks "$KS_FILE" \
+              --ks-key-alias "$KS_ALIAS" \
+              --ks-pass "pass:$KS_PASS" \
+              --key-pass "pass:$KEY_PASS" \
+              --out "$OUT_APK" \
+              "$ALIGNED_APK"
+
+            rm -f "$ALIGNED_APK" release.keystore temp-release.keystore
+          fi
+
+          ls -lh "$OUT_APK"
+
+      - name: Upload APK to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: fossify-keyboard-debug-apk
-          path: app/build/outputs/apk/foss/debug/*.apk
+          name: fossify-keyboard-release-apk
+          path: dist/fossify-keyboard-foss-release.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload APK to Latest Release (force)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LATEST_TAG=$(gh release list --repo "${{ github.repository }}" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [ -z "$LATEST_TAG" ]; then
+            gh release create "latest" dist/fossify-keyboard-foss-release.apk \
+              --repo "${{ github.repository }}" \
+              --title "Latest Release" \
+              --notes "Automated release build from ${{ github.sha }}" \
+              --latest
+          else
+            gh release upload "$LATEST_TAG" dist/fossify-keyboard-foss-release.apk \
+              --repo "${{ github.repository }}" \
+              --clobber
+          fi
