@@ -34,28 +34,29 @@
             app:keyLabel="۰"
             app:topSmallNumber="0" />
     </Row>
+
     <Row app:keyWidth="8.3333%p">
         <Key
             app:keyEdgeFlags="left"
             app:keyLabel="ض"
             app:popupCharacters="۱1"
             app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ـً"
             app:shiftCode="1611"
+            app:shiftLabel="ـً"
             app:topSmallNumber="۱" />
         <Key
             app:keyLabel="ص"
             app:popupCharacters="۲2"
             app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ـٌ"
             app:shiftCode="1612"
+            app:shiftLabel="ـٌ"
             app:topSmallNumber="۲" />
         <Key
             app:keyLabel="ث"
             app:popupCharacters="۳3"
             app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ـٍ"
             app:shiftCode="1613"
+            app:shiftLabel="ـٍ"
             app:topSmallNumber="۳" />
         <Key
             app:keyLabel="ق"
@@ -103,32 +104,37 @@
             app:popupCharacters="["
             app:popupKeyboard="@xml/keyboard_popup_template" />
     </Row>
-    <Row app:keyWidth="9.0909%p">
+
+    <Row app:keyWidth="9%p">
         <Key
+            app:code="-1"
             app:keyEdgeFlags="left"
+            app:keyIcon="@drawable/ic_caps_outline_vector"
+            app:keyWidth="10%p" />
+        <Key
             app:keyLabel="ش"
             app:popupCharacters="ـ"
             app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ـَ"
-            app:shiftCode="1614" />
+            app:shiftCode="1614"
+            app:shiftLabel="ـَ" />
         <Key
             app:keyLabel="س"
-            app:shiftLabel="ـُ"
-            app:shiftCode="1615" />
+            app:shiftCode="1615"
+            app:shiftLabel="ـُ" />
         <Key
             app:keyLabel="ی"
             app:popupCharacters="يئى"
             app:popupKeyboard="@xml/keyboard_popup_template"
-            app:shiftLabel="ـِ"
-            app:shiftCode="1616" />
+            app:shiftCode="1616"
+            app:shiftLabel="ـِ" />
         <Key
             app:keyLabel="ب"
-            app:shiftLabel="ـّ"
-            app:shiftCode="1617" />
+            app:shiftCode="1617"
+            app:shiftLabel="ـّ" />
         <Key
             app:keyLabel="ل"
-            app:shiftLabel="ـْ"
-            app:shiftCode="1618" />
+            app:shiftCode="1618"
+            app:shiftLabel="ـْ" />
         <Key
             app:keyLabel="ا"
             app:popupCharacters="إأآء"
@@ -145,21 +151,21 @@
         <Key
             app:keyLabel="م"
             app:shiftLabel="«" />
-        <Key app:keyLabel="پ" />
-    </Row>
-    <Row app:keyWidth="8.5%p">
         <Key
-            app:code="-1"
+            app:keyEdgeFlags="right"
+            app:keyLabel="پ" />
+    </Row>
+
+    <Row app:keyWidth="8.8%p">
+        <Key
             app:keyEdgeFlags="left"
-            app:keyIcon="@drawable/ic_caps_outline_vector"
-            app:keyWidth="11.5%p" />
-        <Key app:keyLabel="ظ" />
+            app:keyLabel="ظ" />
         <Key app:keyLabel="ط" />
         <Key app:keyLabel="ژ" />
         <Key
             app:keyLabel="ز"
             app:popupCharacters="ژ"
-            app:popupKeyboard="@xml/keyboard_popup_template"/>
+            app:popupKeyboard="@xml/keyboard_popup_template" />
         <Key
             app:keyLabel="ر"
             app:shiftLabel="إ" />
@@ -169,19 +175,17 @@
         <Key
             app:keyLabel="د"
             app:shiftLabel="أ" />
-      
         <Key
             app:keyLabel="و"
             app:popupCharacters="،ؤ"
             app:popupKeyboard="@xml/keyboard_popup_template"
             app:shiftLabel="ؤ" />
-              <Key
+        <Key
             app:keyLabel="ک"
             app:popupCharacters="؛ك"
             app:popupKeyboard="@xml/keyboard_popup_template"
             app:shiftLabel="؛" />
         <Key
-            app:keyEdgeFlags="right"
             app:keyLabel="گ"
             app:popupCharacters="&quot;"
             app:popupKeyboard="@xml/keyboard_popup_template" />
@@ -192,16 +196,15 @@
             app:keyIcon="@drawable/ic_clear_vector"
             app:keyWidth="12%p" />
     </Row>
+
     <Row>
         <Key
             app:code="-2"
             app:keyEdgeFlags="left"
             app:keyLabel="\?123"
             app:keyWidth="15%p" />
-
         <Key
             app:code="-6"
-            app:keyEdgeFlags="left"
             app:keyIcon="@drawable/ic_emoji_emotions_outline_vector"
             app:keyWidth="12%p"
             app:secondaryKeyIcon="@drawable/ic_language_outlined" />
