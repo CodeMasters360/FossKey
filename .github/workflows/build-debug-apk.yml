@@ -56,7 +56,7 @@ jobs:
         run: find app/build/outputs/apk -name "*.apk" -print -exec ls -lh {} \;
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fossify-keyboard-debug-apk
           path: app/build/outputs/apk/foss/debug/*.apk
