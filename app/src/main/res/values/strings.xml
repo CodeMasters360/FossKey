@@ -13,6 +13,9 @@
     <string name="clipboard_recent">Recent</string>
     <string name="clipboard_current">Current</string>
     <string name="clipboard_pinned">Pinned</string>
+    <string name="keep_clipboard_history">Keep clipboard history</string>
+    <string name="clear_clipboard_history">Clear clipboard history</string>
+    <string name="clipboard_history_cleared">Clipboard history has been cleared</string>
     <string name="add_new_item">Add a new item</string>
     <string name="manage_keyboard_languages">Manage keyboard languages</string>
     <string name="manage_clips">You can manage or add clips here for quick access.</string>

@@ -1,6 +1,9 @@
 package org.fossify.keyboard.services
 
 import android.annotation.SuppressLint
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Bitmap
@@ -68,6 +71,7 @@ import org.fossify.keyboard.R
 import org.fossify.keyboard.activities.SettingsActivity
 import org.fossify.keyboard.databinding.KeyboardViewKeyboardBinding
 import org.fossify.keyboard.extensions.config
+import org.fossify.keyboard.helpers.ClipboardHistory
 import org.fossify.keyboard.extensions.getKeyboardBackgroundColor
 import org.fossify.keyboard.extensions.getKeyboardLanguageText
 import org.fossify.keyboard.extensions.getSelectedLanguagesSorted
@@ -145,6 +149,10 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
         const val KEYBOARD_SYMBOLS_ALT = 5
     }
 
+    private val clipboardHistoryListener = ClipboardManager.OnPrimaryClipChangedListener {
+        recordClipboardHistory()
+    }
+
     private var keyboard: MyKeyboard? = null
     private var keyboardView: MyKeyboardView? = null
     private var lastShiftPressTS = 0L
@@ -160,6 +168,44 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
     override fun onInitializeInterface() {
         super.onInitializeInterface()
         safeStorageContext.getSharedPrefs().registerOnSharedPreferenceChangeListener(this)
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
+            ?.addPrimaryClipChangedListener(clipboardHistoryListener)
+
+        // what was copied before the keyboard started would not be in the history otherwise
+        recordClipboardHistory()
+    }
+
+    override fun onDestroy() {
+        (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
+            ?.removePrimaryClipChangedListener(clipboardHistoryListener)
+        super.onDestroy()
+    }
+
+    private fun recordClipboardHistory() {
+        if (!config.clipboardHistoryEnabled) {
+            return
+        }
+
+        try {
+            val clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
+
+            // password managers mark what they copy as sensitive, that must never be kept
+            val isSensitive = clipboardManager.primaryClipDescription
+                ?.extras
+                ?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true
+            if (isSensitive) {
+                return
+            }
+
+            val text = clipboardManager.primaryClip?.getItemAt(0)?.text?.toString() ?: return
+            ClipboardHistory(this).add(text)
+        } catch (ignored: SecurityException) {
+            // the clipboard cannot be read right now
+        }
     }
 
     override fun onCreateInputView(): View {

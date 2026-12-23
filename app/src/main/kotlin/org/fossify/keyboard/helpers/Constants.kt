@@ -27,6 +27,14 @@ const val LAST_EXPORTED_CLIPS_FOLDER = "last_exported_clips_folder"
 const val KEYBOARD_LANGUAGE = "keyboard_language"
 const val HEIGHT_PERCENTAGE = "height_percentage"
 const val SHOW_CLIPBOARD_CONTENT = "show_clipboard_content"
+const val CLIPBOARD_HISTORY_ENABLED = "clipboard_history_enabled"
+const val CLIPBOARD_HISTORY = "clipboard_history"
+
+// how many copied texts the clipboard history keeps
+const val MAX_CLIPBOARD_HISTORY_SIZE = 30
+
+// longer texts are not added to the history, it is stored in the shared preferences
+const val MAX_CLIPBOARD_HISTORY_ITEM_LENGTH = 10_000
 const val SHOW_NUMBERS_ROW = "show_numbers_row"
 const val SELECTED_LANGUAGES = "selected_languages"
 const val VOICE_INPUT_METHOD = "voice_input_method"

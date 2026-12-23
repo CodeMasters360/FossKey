@@ -78,6 +78,7 @@ import org.fossify.keyboard.databinding.KeyboardViewKeyboardBinding
 import org.fossify.keyboard.dialogs.SwitchLanguageDialog
 import org.fossify.keyboard.extensions.clipsDB
 import org.fossify.keyboard.extensions.config
+import org.fossify.keyboard.helpers.ClipboardHistory
 import org.fossify.keyboard.extensions.getCurrentClip
 import org.fossify.keyboard.extensions.getCurrentVoiceInputMethod
 import org.fossify.keyboard.extensions.getKeyboardBackgroundColor
@@ -1663,12 +1664,23 @@ class MyKeyboardView @JvmOverloads constructor(
                 clips.add(clip)
             }
 
-            if (!isCurrentClipPinnedToo && clipboardContent?.isNotEmpty() == true) {
+            if (pinnedClips.isNotEmpty()) {
                 val section = ClipsSectionLabel(context.getString(R.string.clipboard_pinned), false)
                 clips.add(section)
+                clips.addAll(pinnedClips)
             }
 
-            clips.addAll(pinnedClips)
+            // previously copied texts, without the ones that are already shown above
+            val pinnedValues = pinnedClips.map { it.value }.toSet()
+            val historyValues = ClipboardHistory(context).getItems().filter {
+                it != clipboardContent && it !in pinnedValues
+            }
+
+            if (historyValues.isNotEmpty()) {
+                val section = ClipsSectionLabel(context.getString(R.string.clipboard_recent), isCurrent = false, isHistory = true)
+                clips.add(section)
+                historyValues.forEach { clips.add(Clip(-1, it)) }
+            }
             Handler(Looper.getMainLooper()).post {
                 setupClipsAdapter(clips)
             }

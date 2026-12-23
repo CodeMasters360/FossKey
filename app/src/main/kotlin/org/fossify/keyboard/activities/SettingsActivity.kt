@@ -9,6 +9,7 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isTiramisuPlus
 import org.fossify.commons.models.RadioItem
 import org.fossify.keyboard.R
@@ -20,6 +21,7 @@ import org.fossify.keyboard.extensions.getKeyboardLanguageText
 import org.fossify.keyboard.extensions.getKeyboardLanguagesRadioItems
 import org.fossify.keyboard.extensions.getVoiceInputMethods
 import org.fossify.keyboard.extensions.getVoiceInputRadioItems
+import org.fossify.keyboard.helpers.ClipboardHistory
 import org.fossify.keyboard.helpers.KEYBOARD_HEIGHT_100_PERCENT
 import org.fossify.keyboard.helpers.KEYBOARD_HEIGHT_120_PERCENT
 import org.fossify.keyboard.helpers.KEYBOARD_HEIGHT_140_PERCENT
@@ -64,6 +66,7 @@ class SettingsActivity : SimpleActivity() {
         setupShowEmojiKey()
         setupShowLanguageSwitchKey()
         setupShowClipboardContent()
+        setupClipboardHistory()
         setupSentencesCapitalization()
         setupShowNumbersRow()
         setupVoiceInputMethod()
@@ -258,6 +261,23 @@ class SettingsActivity : SimpleActivity() {
             settingsShowClipboardContentHolder.setOnClickListener {
                 settingsShowClipboardContent.toggle()
                 config.showClipboardContent = settingsShowClipboardContent.isChecked
+            }
+        }
+    }
+
+    private fun setupClipboardHistory() {
+        binding.apply {
+            settingsClipboardHistory.isChecked = config.clipboardHistoryEnabled
+            settingsClipboardHistoryHolder.setOnClickListener {
+                settingsClipboardHistory.toggle()
+                config.clipboardHistoryEnabled = settingsClipboardHistory.isChecked
+
+                // what was copied must not stay around once the history is turned off
+                if (!settingsClipboardHistory.isChecked) {
+                    ensureBackgroundThread {
+                        ClipboardHistory(this@SettingsActivity).clear()
+                    }
+                }
             }
         }
     }

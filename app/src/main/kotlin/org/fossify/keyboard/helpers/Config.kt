@@ -4,6 +4,8 @@ import android.content.Context
 import org.fossify.commons.helpers.BaseConfig
 import org.fossify.keyboard.extensions.isDeviceLocked
 import org.fossify.keyboard.extensions.safeStorageContext
+import org.json.JSONArray
+import org.json.JSONException
 import java.util.Locale
 
 class Config(context: Context) : BaseConfig(context) {
@@ -54,6 +56,20 @@ class Config(context: Context) : BaseConfig(context) {
     var showClipboardContent: Boolean
         get() = prefs.getBoolean(SHOW_CLIPBOARD_CONTENT, true)
         set(showClipboardContent) = prefs.edit().putBoolean(SHOW_CLIPBOARD_CONTENT, showClipboardContent).apply()
+
+    var clipboardHistoryEnabled: Boolean
+        get() = prefs.getBoolean(CLIPBOARD_HISTORY_ENABLED, true)
+        set(clipboardHistoryEnabled) = prefs.edit().putBoolean(CLIPBOARD_HISTORY_ENABLED, clipboardHistoryEnabled).apply()
+
+    // the most recent text is first, use ClipboardHistory to modify it
+    var clipboardHistory: List<String>
+        get() = try {
+            val array = JSONArray(prefs.getString(CLIPBOARD_HISTORY, "[]") ?: "[]")
+            List(array.length()) { array.getString(it) }
+        } catch (ignored: JSONException) {
+            emptyList()
+        }
+        set(clipboardHistory) = prefs.edit().putString(CLIPBOARD_HISTORY, JSONArray(clipboardHistory).toString()).apply()
 
     var showNumbersRow: Boolean
         get() = if (context.isDeviceLocked) {

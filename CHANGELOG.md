@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - Added a Persian (Farsi) keyboard layout with a shift layer for diacritics and a half-space (ZWNJ) key ([#474])
+- Added a clipboard history that keeps the last 30 copied texts, it can be turned off in the settings ([#327])
 
 ### Fixed
 - Fixed the letter ё being untypeable on the Russian keyboard; long-press the е key to type it ([#405])
@@ -176,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#356]: https://github.com/FossifyOrg/Keyboard/issues/356
 [#372]: https://github.com/FossifyOrg/Keyboard/issues/372
 [#405]: https://github.com/FossifyOrg/Keyboard/issues/405
+[#327]: https://github.com/FossifyOrg/Keyboard/issues/327
 [#474]: https://github.com/FossifyOrg/Keyboard/issues/474
 
 [Unreleased]: https://github.com/FossifyOrg/Keyboard/compare/1.9.1...HEAD

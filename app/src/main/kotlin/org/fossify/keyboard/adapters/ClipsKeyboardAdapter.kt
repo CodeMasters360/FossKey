@@ -17,6 +17,7 @@ import org.fossify.keyboard.databinding.ItemSectionLabelBinding
 import org.fossify.keyboard.extensions.config
 import org.fossify.keyboard.extensions.getCurrentClip
 import org.fossify.keyboard.extensions.getStrokeColor
+import org.fossify.keyboard.helpers.ClipboardHistory
 import org.fossify.keyboard.helpers.ClipsHelper
 import org.fossify.keyboard.helpers.ITEM_CLIP
 import org.fossify.keyboard.helpers.ITEM_SECTION_LABEL
@@ -104,11 +105,34 @@ class ClipsKeyboardAdapter(
                             }
                         }
                     }
+                } else if (sectionLabel.isHistory) {
+                    setOnLongClickListener { context.toast(R.string.clear_clipboard_history); true; }
+                    setImageDrawable(resources.getDrawable(R.drawable.ic_delete_vector))
+                    setOnClickListener {
+                        ensureBackgroundThread {
+                            ClipboardHistory(context).clear()
+                            refreshClipsListener.refreshClips()
+                            context.toast(R.string.clipboard_history_cleared)
+                            if (context.config.vibrateOnKeypress) {
+                                performHapticFeedback()
+                            }
+                        }
+                    }
                 } else {
+                    setOnClickListener(null)
+                    setOnLongClickListener(null)
                     setImageDrawable(resources.getDrawable(R.drawable.ic_pin_filled_vector))
                     background = null   // avoid doing any animations on clicking clipboard_manager_holder
                 }
             }
+        }
+    }
+
+    private fun pinClip(clip: Clip) {
+        ensureBackgroundThread {
+            ClipsHelper(context).insertClip(Clip(null, clip.value))
+            refreshClipsListener.refreshClips()
+            context.toast(R.string.text_pinned)
         }
     }
 
@@ -120,6 +144,16 @@ class ClipsKeyboardAdapter(
                 if (any is Clip) {
                     setOnClickListener {
                         itemClick.invoke(any)
+                    }
+
+                    // clips that are not pinned yet (the current one and the history) can be pinned with a long press
+                    if (any.id == -1L) {
+                        setOnLongClickListener {
+                            pinClip(any)
+                            true
+                        }
+                    } else {
+                        setOnLongClickListener(null)
                     }
                 }
             }
